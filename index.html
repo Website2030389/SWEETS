@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مملكة الحلويات | أفخم الحلويات الشرقية والغربية</title>
+    
+    <!-- تحميل خطوط جوجل العربية الفاخرة (Cairo & Amiri) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,700&family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- إعدادات الألوان والخطوط المخصصة لهوية مملكة الحلويات -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FFFBF5',
+                        cream: '#F7EFE2',
+                        choco: {
+                            DEFAULT: '#2C1810',
+                            light: '#4A2C20',
+                            dark: '#1A0D08'
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#E8C967',
+                            dark: '#B59020'
+                        },
+                        caramel: '#C87D55',
+                        roseSoft: '#F3D8D8'
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        serif: ['Amiri', 'serif']
+                    },
+                    boxShadow: {
+                        'royal': '0 10px 30px -5px rgba(44, 24, 16, 0.12)',
+                        'gold-glow': '0 0 20px rgba(212, 175, 55, 0.35)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنسيقات إضافية مخصصة للحركات والسلايدر والسلة */
+        body {
+            background-color: #FFFBF5;
+            color: #2C1810;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: clip;
+        }
+
+        .font-royal {
+            font-family: 'Amiri', serif;
+        }
+
+        /* إخفاء شريط السكرول الأفقي داخل كونتنر الفئات مع الحفاظ على السحب */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* حركة السلايدر */
+        .slide-item {
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+        }
+
+        /* إطار دائري ذهبي للفئات */
+        .category-ring {
+            position: relative;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, #D4AF37 0%, #F7EFE2 50%, #B59020 100%);
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .category-card:hover .category-ring,
+        .category-card.active .category-ring {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.35);
+            background: linear-gradient(135deg, #D4AF37 0%, #2C1810 100%);
+        }
+
+        /* شريط تمرير أنيق */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F7EFE2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C87D55;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2C1810;
+        }
+
+        /* حركة طيران الصورة إلى السلة */
+        .fly-img {
+            position: fixed;
+            z-index: 9999;
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.6);
+            border: 2px solid #D4AF37;
+            transition: all 0.75s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        /* حركة نبض أيقونة السلة */
+        @keyframes cartBounce {
+            0%, 100% { transform: scale(1); }
+            40% { transform: scale(1.25); }
+            70% { transform: scale(0.92); }
+        }
+        .cart-bounce {
+            animation: cartBounce 0.45s ease;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-choco">
+
+    <!-- ==================== 1. شريط التنقل العلوي (Header / Navbar) ==================== -->
+    <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-gold/25 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- الشعار الملكي (تاج + اسم المتجر) -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-choco to-choco-light flex items-center justify-center shadow-md border border-gold/50 group-hover:scale-105 transition-transform">
+                        <!-- أيقونة تاج ملكي SVG -->
+                        <svg class="w-7 h-7 text-gold" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5ZM19 19C19 19.6 18.6 20 18 20H6C5.4 20 5 19.6 5 19V18H19V19Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="font-royal text-2xl sm:text-3xl font-bold text-choco leading-none tracking-wide">
+                            مملكة <span class="text-gold-dark">الحلويات</span>
+                        </h1>
+                        <p class="text-[11px] text-choco/70 font-semibold mt-0.5">سر الطعم الأصيل منذ 2015</p>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل (سطح المكتب) -->
+                <nav class="hidden md:flex items-center gap-8 font-bold text-choco/90">
+                    <a href="#home" class="hover:text-gold-dark transition-colors py-2 border-b-2 border-transparent hover:border-gold">الرئيسية</a>
+                    <a href="#categories" class="hover:text-gold-dark transition-colors py-2 border-b-2 border-transparent hover:border-gold">الفئات</a>
+                    <a href="#products" class="hover:text-gold-dark transition-colors py-2 border-b-2 border-transparent hover:border-gold">المنتجات</a>
+                    <a href="#footer" class="hover:text-gold-dark transition-colors py-2 border-b-2 border-transparent hover:border-gold">تواصل معنا</a>
+                </nav>
+
+                <!-- أزرار الإجراءات (زر السلة + زر القائمة للموبايل) -->
+                <div class="flex items-center gap-3">
+                    <!-- زر السلة التفاعلي -->
+                    <button id="header-cart-btn" onclick="toggleCart(true)" class="relative flex items-center gap-2.5 bg-choco hover:bg-choco-light text-ivory px-4 py-2.5 rounded-2xl shadow-md border border-gold/40 transition-all active:scale-95 cursor-pointer">
+                        <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        <span class="hidden sm:inline font-bold text-sm">السلة</span>
+                        <span id="cart-badge" class="bg-gold text-choco font-extrabold text-xs w-6 h-6 rounded-full flex items-center justify-center shadow">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- زر القائمة للموبايل -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-cream text-choco hover:bg-gold/20 transition-colors" aria-label="القائمة">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل المنسدلة -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-t border-gold/20 px-4 py-4 space-y-2 shadow-inner">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-choco hover:bg-gold/20">الرئيسية</a>
+            <a href="#categories" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-choco hover:bg-gold/20">الفئات</a>
+            <a href="#products" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-choco hover:bg-gold/20">المنتجات</a>
+            <a href="#footer" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-bold text-choco hover:bg-gold/20">تواصل معنا</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. السلايدر الافتتاحي مع فيديو تقديمي (Hero Slider) ==================== -->
+    <section id="home" class="relative w-full h-[520px] sm:h-[600px] lg:h-[650px] overflow-hidden bg-choco-dark">
+        
+        <!-- الشريحة 1: فيديو تقديمي (Intro Video Slide) -->
+        <div class="slide-item absolute inset-0 opacity-100 z-10" data-slide="0">
+            <!-- فيديو HTML5 ترويجي للحلويات مع صورة احتياطية -->
+            <video 
+                class="w-full h-full object-cover scale-105" 
+                autoplay 
+                muted 
+                loop 
+                playsinline
+                poster="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1600&q=80">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-pouring-melted-chocolate-over-a-dessert-42830-large.mp4" type="video/mp4">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-decorating-a-chocolate-cake-with-strawberries-42828-large.mp4" type="video/mp4">
+            </video>
+            
+            <!-- طبقة تظليل ملكية لضمان وضوح النص فوق الفيديو -->
+            <div class="absolute inset-0 bg-gradient-to-t from-choco-dark via-choco/65 to-choco/30"></div>
+            
+            <!-- محتوى الشريحة الأولى -->
+            <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center text-center text-ivory">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/20 border border-gold/50 text-gold-light text-xs sm:text-sm font-bold mb-4 backdrop-blur-sm">
+                    <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
+                 Welcome to the Kingdom of Sweets
+                </span>
+                <h2 class="font-royal text-4xl sm:text-6xl lg:text-7xl font-bold text-ivory leading-tight drop-shadow-lg max-w-4xl">
+                    مرحباً بكم في <span class="text-gold">مملكة الحلويات</span>
+                </h2>
+                <p class="mt-4 text-base sm:text-xl text-cream/90 max-w-2xl leading-relaxed font-medium">
+                   حيث تلتقي أصالة الكعك بالسمن البلدي مع نعومة البيتي فور والسابليه الفاخر.. تجربة تذوق تأخذك إلى عالم من البهجة في كل قطعة من مملكة الحلويات.
+                </p>
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                    <button type="button" onclick="scrollToProducts()" class="px-8 py-4 rounded-2xl bg-gradient-to-l from-gold to-gold-dark hover:from-gold-light hover:to-gold text-choco font-extrabold text-base sm:text-lg shadow-gold-glow transition-all transform hover:-translate-y-1 flex items-center gap-2 cursor-pointer">
+                        <span>تصفح الحلويات</span>
+                        <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </button>
+                    <a href="#categories" class="px-7 py-4 rounded-2xl bg-ivory/10 hover:bg-ivory/20 backdrop-blur-md border border-ivory/30 text-ivory font-bold text-base sm:text-lg transition-all">
+                        استكشف الفئات
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- الشريحة 2: الحلويات الشرقية الملكية -->
+        <div class="slide-item absolute inset-0 opacity-0 pointer-events-none z-0" data-slide="1">
+            <img src="https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=1600&q=80" alt="حلويات شرقية فاخرة" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-choco/85 via-choco/60 to-transparent"></div>
+            <div class="absolute inset-0 max-w-7xl mx-auto px-6 sm:px-10 flex flex-col justify-center items-start text-right text-ivory">
+                <span class="px-4 py-1.5 rounded-full bg-gold text-choco text-xs sm:text-sm font-extrabold mb-4">
+تشكيلة العيد 
+                </span>
+                <h2 class="font-royal text-4xl sm:text-6xl font-bold leading-tight max-w-2xl">
+           غريبة ناعمة <span class="text-gold">بالمكسرات وسابليه</span> فاخر بأجود الشوكولاتات
+                </h2>
+                <p class="mt-4 text-base sm:text-lg text-cream/90 max-w-xl">
+                    مقرمشة، ذهبية، ومحضرة يومياً لتزين موائدكم ومناسباتكم السعيدة بأرقى مذاق.
+                </p>
+                <button type="button" onclick="filterByCategory(1, true)" class="mt-8 px-8 py-3.5 rounded-2xl bg-gold hover:bg-gold-light text-choco font-extrabold shadow-lg transition-transform hover:-translate-y-1 cursor-pointer">
+                    اطلب الان
+                </button>
+            </div>
+        </div>
+
+        <!-- الشريحة 3: تورت المناسبات والشوكولاتة -->
+        <div class="slide-item absolute inset-0 opacity-0 pointer-events-none z-0" data-slide="2">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1600&q=80" alt="تورت وجاتوه فاخر" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-choco-dark via-choco/60 to-transparent"></div>
+            <div class="absolute inset-0 max-w-7xl mx-auto px-6 flex flex-col justify-center items-center text-center text-ivory">
+                <span class="px-4 py-1.5 rounded-full bg-caramel text-ivory text-xs sm:text-sm font-bold mb-4">
+                    كعك - بسكوت  - بيتفور - سابلية - غريبة
+                </span>
+                <h2 class="font-royal text-4xl sm:text-6xl font-bold leading-tight max-w-3xl">
+                    احتفل بلحظاتك الخاصة مع <span class="text-gold"> مملكة الحلويات</span>
+                </h2>
+                <p class="mt-4 text-base sm:text-lg text-cream/90 max-w-xl">
+                تشكيلة متكاملة تجمع بين الكعك المحشي والبيتي فور المزّين والبسكوت الخفيف لتناسب كل الأذواق.
+                </p>
+                <button type="button" onclick="filterByCategory(2, true)" class="mt-8 px-8 py-3.5 rounded-2xl bg-gold hover:bg-gold-light text-choco font-extrabold shadow-lg transition-transform hover:-translate-y-1 cursor-pointer">
+                    شاهد كل الاصناف
+                </button>
+            </div>
+        </div>
+
+        <!-- أزرار التنقل بين الشرائح (يمين / يسار) -->
+        <button onclick="prevSlide()" aria-label="السابق" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-choco/60 hover:bg-gold text-ivory hover:text-choco border border-gold/40 backdrop-blur-md flex items-center justify-center transition-all cursor-pointer">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+            </svg>
+        </button>
+        <button onclick="nextSlide()" aria-label="التالي" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-choco/60 hover:bg-gold text-ivory hover:text-choco border border-gold/40 backdrop-blur-md flex items-center justify-center transition-all cursor-pointer">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+        </button>
+
+        <!-- مؤشرات الشرائح السفلية (Dots) -->
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 bg-choco/50 backdrop-blur-md px-4 py-2 rounded-full border border-gold/30">
+            <button onclick="goToSlide(0)" class="slide-dot w-8 h-2.5 rounded-full bg-gold transition-all cursor-pointer" aria-label="شريحة 1"></button>
+            <button onclick="goToSlide(1)" class="slide-dot w-2.5 h-2.5 rounded-full bg-ivory/50 hover:bg-ivory transition-all cursor-pointer" aria-label="شريحة 2"></button>
+            <button onclick="goToSlide(2)" class="slide-dot w-2.5 h-2.5 rounded-full bg-ivory/50 hover:bg-ivory transition-all cursor-pointer" aria-label="شريحة 3"></button>
+        </div>
+    </section>
+
+    <!-- ==================== 3. قسم الفئات الثابت وسكرول أفقي داخل الكونتنر ==================== -->
+    <section id="categories" class="sticky top-20 z-30 py-3 sm:py-4 bg-ivory/95 backdrop-blur-md border-y border-gold/25 shadow-md transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between gap-2 mb-2 px-1">
+                <span class="text-xs sm:text-sm font-extrabold text-choco flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-gold"></span>
+                    الفئات (اسحب جانبياً أو اضغط للانتقال للمنتجات)
+                </span>
+                <span class="text-[11px] font-bold text-gold-dark hidden sm:inline">← اسحب للتنقل بين الفئات →</span>
+            </div>
+
+            <!-- كونتنر الفئات بسكرول أفقي جانب بعض -->
+            <div id="categories-container" class="flex flex-nowrap items-center justify-start gap-4 sm:gap-6 lg:gap-8 overflow-x-auto no-scrollbar py-2 px-1 scroll-smooth">
+                <!-- يتم توليد الفئات ديناميكياً عبر JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. قسم المنتجات (Product Cards Grid) ==================== -->
+    <section id="products" class="py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- رأس قسم المنتجات وشريط البحث السريع -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-caramel font-bold text-sm">طازجة من أفراننا إليك مباشرة</span>
+                    <h2 class="font-royal text-3xl sm:text-5xl font-bold text-choco mt-1">
+                        قائمة <span class="text-gold-dark">الحلويات الملكية</span>
+                    </h2>
+                    <p id="active-category-label" class="text-sm text-choco/70 font-semibold mt-2">
+                        عرض: جميع الأصناف
+                    </p>
+                </div>
+
+                <!-- مربع البحث عن منتج -->
+                <div class="relative w-full md:w-80">
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        oninput="handleSearch(this.value)"
+                        placeholder="ابحث عن بسكوت، بيتيفور، كعك..." 
+                        class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white border border-gold/40 focus:border-gold focus:ring-2 focus:ring-gold/25 outline-none text-sm font-semibold text-choco shadow-sm transition-all"
+                    >
+                    <svg class="w-5 h-5 text-gold-dark absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- شبكة كروت المنتجات -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
+                <!-- يتم توليد كروت المنتجات هنا عبر JavaScript -->
+            </div>
+
+            <!-- رسالة في حال عدم وجود نتائج بحث -->
+            <div id="empty-search" class="hidden text-center py-16 bg-cream/50 rounded-3xl border border-gold/20">
+                <p class="text-xl font-bold text-choco">عذراً، لم نجد حلوى مطابقة لبحثك!</p>
+                <button onclick="resetFilters()" class="mt-4 px-6 py-2.5 rounded-xl bg-choco text-gold font-bold text-sm hover:bg-choco-light transition-colors">
+                    عرض جميع الحلويات
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. الفوتر (Footer) مع السوشيال ميديا ورقم التواصل ==================== -->
+    <footer id="footer" class="bg-choco text-ivory pt-16 pb-8 border-t-4 border-gold relative overflow-hidden">
+        <!-- زخرفة خلفية خفيفة -->
+        <div class="absolute top-0 left-0 w-64 h-64 bg-gold/5 rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-ivory/15 text-center md:text-right">
+                
+                <!-- العمود الأول: نبذة عن مملكة الحلويات -->
+                <div class="flex flex-col items-center md:items-start">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-2xl bg-gold/15 border border-gold flex items-center justify-center">
+                            <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5ZM19 19C19 19.6 18.6 20 18 20H6C5.4 20 5 19.6 5 19V18H19V19Z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-royal text-3xl font-bold text-ivory">
+                            مملكة <span class="text-gold">الحلويات</span>
+                        </h3>
+                    </div>
+                    <p class="text-cream/80 text-sm leading-relaxed max-w-sm">
+                        وجهتكم الأولى لأفخم الحلويات الشرقية، التورت الملكية، والشوكولاتة البلجيكية الفاخرة. نصنع السعادة بكل حب وإتقان.
+                    </p>
+                </div>
+
+                <!-- العمود الثاني: روابط سريعة -->
+                <div class="flex flex-col items-center">
+                    <h4 class="font-bold text-lg text-gold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/85 font-semibold">
+                        <li><a href="#home" class="hover:text-gold transition-colors">الرئيسية</a></li>
+                        <li><a href="#categories" class="hover:text-gold transition-colors">أقسام الحلويات</a></li>
+                        <li><button type="button" onclick="scrollToProducts()" class="hover:text-gold transition-colors cursor-pointer">قائمة الأسعار والمنتجات</button></li>
+                        <li><button onclick="toggleCart(true)" class="hover:text-gold transition-colors cursor-pointer">سلة المشتريات والطلب السريع</button></li>
+                    </ul>
+                </div>
+
+                <!-- العمود الثالث: تابعنا على السوشيال ميديا + رقم التواصل -->
+                <div class="flex flex-col items-center md:items-end">
+                    <h4 class="font-bold text-lg text-gold mb-4">تابعنا على مواقع التواصل الاجتماعي</h4>
+                    
+                    <!-- أيقونات جميع مواقع السوشيال ميديا -->
+                    <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
+                        <!-- فيسبوك -->
+                        <a href="https://www.facebook.com/profile.php?id=61558506158977&locale=ar_AR" target="_blank" rel="noopener" aria-label="Facebook" class="w-11 h-11 rounded-2xl bg-ivory/10 hover:bg-[#1877F2] text-ivory flex items-center justify-center border border-ivory/15 transition-all hover:-translate-y-1 shadow-md">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+                        </a>
+                    
+                        <!-- تيك توك -->
+                        <a href="https://www.tiktok.com/@kingdom.of.sweets6?_r=1&_t=ZS-9BmvnPC2XkQ" target="_blank" rel="noopener" aria-label="TikTok" class="w-11 h-11 rounded-2xl bg-ivory/10 hover:bg-black text-ivory flex items-center justify-center border border-ivory/15 transition-all hover:-translate-y-1 shadow-md">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+                        </a>
+                    
+                        <!-- واتساب مباشر -->
+                        <a href="https://wa.me/201221183490" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-11 h-11 rounded-2xl bg-ivory/10 hover:bg-[#25D366] text-ivory flex items-center justify-center border border-ivory/15 transition-all hover:-translate-y-1 shadow-md">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/></svg>
+                        </a>
+                    </div>
+
+                    <!-- رقم التواصل المباشر في الأسفل -->
+                    <div class="bg-choco-dark/80 border border-gold/40 rounded-2xl px-5 py-3 flex items-center gap-3 shadow-lg">
+                        <div class="w-10 h-10 rounded-xl bg-gold text-choco flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-[11px] text-gold-light font-semibold">للطلبات والاستفسارات (اتصل بنا)</span>
+                            <a href="tel:01001234567" dir="ltr" class="text-lg sm:text-xl font-extrabold text-ivory hover:text-gold transition-colors tracking-wider">
+                                01221183490
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- حقوق الملكية -->
+            <div class="pt-6 text-center text-xs sm:text-sm text-cream/60 font-medium">
+                جميع الحقوق محفوظة © 2026 <span class="text-gold font-bold">مملكة الحلويات</span> — صُنع بشغف لعشاق المذاق الفاخر.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 6. سلة المشتريات الجانبية (Slide-over Cart Drawer) ==================== -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-choco-dark/70 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-ivory z-50 shadow-2xl border-r border-gold/30 transform -translate-x-full transition-transform duration-300 ease-out flex flex-col">
+        
+        <!-- رأس السلة -->
+        <div class="p-5 bg-choco text-ivory flex items-center justify-between border-b border-gold/30">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gold/20 border border-gold/50 flex items-center justify-center text-gold">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="font-royal text-2xl font-bold text-ivory leading-none">سلة المشتريات</h3>
+                    <p id="cart-subtitle" class="text-xs text-gold-light mt-1">مملكة الحلويات</p>
+                </div>
+            </div>
+            <button onclick="toggleCart(false)" aria-label="إغلاق السلة" class="w-9 h-9 rounded-xl bg-ivory/10 hover:bg-gold hover:text-choco flex items-center justify-center transition-colors cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- محتوى المنتجات داخل السلة -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+            <!-- يتم حقن عناصر السلة بصورها وأسمائها وأسعارها هنا -->
+        </div>
+
+        <!-- تذييل السلة: بيانات العميل + الإجمالي + زر الإرسال لواتساب -->
+        <div id="cart-footer" class="p-5 bg-cream border-t border-gold/30 space-y-4 hidden">
+            
+            <!-- حقول اختيارية لاسم العميل والعنوان لتسهيل التوصيل -->
+            <div class="space-y-2.5">
+                <input type="text" id="customer-name" placeholder="الاسم الكريم (اختياري)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/30 focus:border-gold outline-none text-sm font-semibold text-choco">
+                <input type="text" id="customer-address" placeholder="عنوان التوصيل بالتفصيل (اختياري)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold/30 focus:border-gold outline-none text-sm font-semibold text-choco">
+            </div>
+
+            <!-- ملخص الحساب الإجمالي -->
+            <div class="bg-white p-3.5 rounded-2xl border border-gold/25 flex items-center justify-between">
+                <span class="font-bold text-choco">الإجمالي الكلي للأوردر:</span>
+                <span id="cart-total-price" class="text-2xl font-extrabold text-gold-dark">0 ج.م</span>
+            </div>
+
+            <!-- زر طلب الأوردر عبر واتساب -->
+            <button onclick="sendOrderToWhatsApp()" class="w-full py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-base sm:text-lg shadow-lg hover:shadow-xl transition-all transform active:scale-98 flex items-center justify-center gap-3 cursor-pointer">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/>
+                </svg>
+                <span>طلب الأوردر عبر واتساب</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- إشعار منبثق (Toast Notification) بديل أنيق لـ alert() -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== كود JavaScript التفاعلي الكامل ==================== -->
+    <script>
+        /**
+         * ============================================================================
+         * إعدادات المتجر الأساسية (يمكنك تعديل رقم الواتساب الخاص بالمتجر من هنا بسهولة)
+         * ============================================================================
+         */
+        const STORE_WHATSAPP_NUMBER = "201001234567";
+
+        /**
+         * خيارات الأوزان المتاحة ومعامل ضرب السعر الأساسي (سعر الكيلو)
+         */
+        const weightOptions = [
+            { id: '0.25', label: 'ربع كيلو',     factor: 0.25 },
+            { id: '0.5',  label: 'نص كيلو',      factor: 0.5 },
+            { id: '0.75', label: 'كيلو إلا ربع', factor: 0.75 },
+            { id: '1',    label: '1 كيلو',       factor: 1 }
+        ];
+
+        /**
+         * الفئات: كل فئة لها id رقمي فعلي (0 يمثل جميع الأصناف)
+         */
+        const categoriesData = [
+            {
+                id: 0,
+                name: 'جميع الأصناف',
+                image: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                id: 1,
+                name: 'بسكوت',
+                image: 'https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                id: 2,
+                name: 'بيتيفور',
+                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                id: 3,
+                name: 'سابلية',
+                image: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                id: 4,
+                name: 'كعك',
+                image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                id: 5,
+                name: 'غريبة',
+                image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=400&q=80'
+            },
+            {
+                id: 6,
+                name: 'مشكل',
+                image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=400&q=80'
+            }
+        ];
+
+        /**
+         * المنتجات: الربط يتم عبر categoryId المطابق لـ id الفئة في categoriesData
+         */
+        const productsData = [
+        
+            {
+                id: 1,
+                name: 'بسكوت سادة',
+                price: 310,
+                categoryId: 1,
+                badge: 'active',
+                image: 'Gemini_Generated_Image_gbqm69gbqm69gbqm.jpg'
+            },
+            {
+                id: 2,
+                name: 'بسكوت نص ونص ',
+                price: 370,
+                categoryId: 1,
+                badge: 'active',
+                image: 'WhatsApp Image 2026-11-24 at 21.07.06.jpeg'
+            },
+            {
+                id: 3,
+                name: 'كيلو بسكوت ميلكا ',
+                price: 375,
+                categoryId: 1,
+                badge: 'active',
+                image: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 4,
+                name: 'بيتفور مشكل مكسرات',
+                price: 375,
+                categoryId: 2,
+                badge: 'active',
+                image: 'Gemini_Generated_Image_nlezc1nlezc1nlez.jpg'
+            },
+            {
+                id: 5,
+                name: 'بيتفور مشكل بردون مكسرات',
+                price: 335,
+                categoryId: 2,
+                badge: 'active',
+                image: 'Gemini_Generated_Image_7sfaz77sfaz77sfa.jpg'
+            },
+            {
+                id: 6,
+                name: 'بيتفور شيكولاتة فقط ',
+                price: 385,
+                categoryId: 2,
+                badge: 'active',
+                image: 'WhatsApp Image 2026-11-24 at 20.02.30.jpeg'
+            },
+            {
+                id: 7,
+                name: 'كعك سادة',
+                price: 325,
+                categoryId: 4,
+                badge: 'active',
+                image: 'Gemini_Generated_Image_mdlfcdmdlfcdmdlf.jpg'
+            },
+            {
+                id: 8,
+                name: 'كعك ملبن',
+                price: 330,
+                categoryId: 4,
+                badge: 'active',
+                image: 'Gemini_Generated_Image_gt2szrgt2szrgt2s.jpg'
+            },
+            {
+                id: 9,
+                name: 'كعك عين جمل',
+                price: 375,
+                categoryId: 4,
+                badge: 'active',
+                image: 'Gemini_Generated_Image_egyl3oegyl3oegyl.jpg'
+            },
+            {
+                id: 10,
+                name: 'كعك بندق',
+                price: 375,
+                categoryId: 4,
+                badge: 'active',
+                image: 'Gemini_Generated_Image_mvmbzymvmbzymvmb.jpg'
+            },
+            {
+                id: 11,
+                name: 'كعك عين جمل مع ملبن',
+                price: 380,
+                categoryId: 4,
+                badge: 'active',
+                image: 'Gemini_Generated_Image_8vyr2l8vyr2l8vyr.jpg'
+            },
+            {
+                id: 12,
+                name: 'غريبة',
+                price: 375,
+                categoryId: 5,
+                badge: 'active',
+                image: 'Gemini_Generated_Image_tqsl46tqsl46tqsl.jpg'
+            },
+            {
+                id: 13,
+                name: 'غريبة لوز',
+                price: 320,
+                categoryId: 5,
+                badge: 'active',
+                image: 'Gemini_Generated_Image_9hg2x59hg2x59hg2.jpg'
+            },
+            {
+                id: 14,
+                name: 'غريبة مشكل (بندق - لوز - فسدق)',
+                price: 385,
+                categoryId: 5,
+                badge: 'active',
+                image: 'Gemini_Generated_Image_sxv26usxv26usxv2.jpg'
+            },
+            {
+                id: 15,
+                name: 'سابلية',
+                price: 380,
+                categoryId: 3,
+                badge: 'active',
+                image: 'WhatsApp Image 2026-11-24 at 20.02.05 (1).jpeg'
+            },
+            {
+                id: 16,
+                name: 'كيلو مشكل',
+                price: 380,
+                categoryId: 6,
+                badge: 'active',
+                image: 'Gemini_Generated_Image_mphrolmphrolmphr.jpg'
+            }
+        ];
+
+        // حالة التطبيق (State)
+        let selectedCategoryId = 0; // 0 = جميع الأصناف
+        let searchQuery = '';
+        let selectedWeights = {};
+        let cart = [];
+        let currentSlide = 0;
+        let slideInterval;
+
+        // تهيئة الوزن الافتراضي لكل منتج (1 كيلو)
+        productsData.forEach(p => {
+            selectedWeights[p.id] = '1';
+        });
+
+        /**
+         * جلب بيانات الفئة من خلال categoryId
+         */
+        function getCategoryById(categoryId) {
+            return categoriesData.find(c => c.id === categoryId);
+        }
+
+        /**
+         * حساب سعر المنتج بناءً على الوزن المختار
+         */
+        function getCalculatedPrice(basePrice, weightId) {
+            const option = weightOptions.find(w => w.id === weightId) || weightOptions[3];
+            return Math.round(basePrice * option.factor);
+        }
+
+        /**
+         * تغيير الوزن المختار داخل كارت المنتج وتحديث السعر المعروض فوراً
+         */
+        function selectProductWeight(productId, weightId) {
+            selectedWeights[productId] = weightId;
+            renderProducts();
+        }
+
+        /**
+         * الانتقال السلس إلى قسم المنتجات مع مراعاة ارتفاع الهيدر وشريط الفئات الثابت
+         */
+        function scrollToProducts() {
+            const productsEl = document.getElementById('products');
+            const headerHeight = document.querySelector('header')?.offsetHeight || 80;
+            const categoriesHeight = document.getElementById('categories')?.offsetHeight || 130;
+            const targetTop = productsEl.getBoundingClientRect().top + window.scrollY - (headerHeight + categoriesHeight + 12);
+
+            window.scrollTo({
+                top: Math.max(0, targetTop),
+                behavior: 'smooth'
+            });
+        }
+
+        /**
+         * ============================================================================
+         * 1. منطق السلايدر الافتتاحي (Hero Slider Logic)
+         * ============================================================================
+         */
+        function updateSliderUI() {
+            const slides = document.querySelectorAll('.slide-item');
+            const dots = document.querySelectorAll('.slide-dot');
+
+            slides.forEach((slide, idx) => {
+                if (idx === currentSlide) {
+                    slide.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
+                    slide.classList.add('opacity-100', 'z-10');
+                } else {
+                    slide.classList.remove('opacity-100', 'z-10');
+                    slide.classList.add('opacity-0', 'pointer-events-none', 'z-0');
+                }
+            });
+
+            dots.forEach((dot, idx) => {
+                if (idx === currentSlide) {
+                    dot.classList.remove('w-2.5', 'bg-ivory/50');
+                    dot.classList.add('w-8', 'bg-gold');
+                } else {
+                    dot.classList.remove('w-8', 'bg-gold');
+                    dot.classList.add('w-2.5', 'bg-ivory/50');
+                }
+            });
+        }
+
+        function nextSlide() {
+            const totalSlides = document.querySelectorAll('.slide-item').length;
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSliderUI();
+            resetSlideTimer();
+        }
+
+        function prevSlide() {
+            const totalSlides = document.querySelectorAll('.slide-item').length;
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSliderUI();
+            resetSlideTimer();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSliderUI();
+            resetSlideTimer();
+        }
+
+        function resetSlideTimer() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 7000);
+        }
+
+        /**
+         * ============================================================================
+         * 2. عرض الفئات بسكرول أفقي وتصفية المنتجات مع الانتقال السلس لها
+         * ============================================================================
+         */
+        function renderCategories() {
+            const container = document.getElementById('categories-container');
+            container.innerHTML = categoriesData.map(cat => {
+                const isActive = selectedCategoryId === cat.id;
+                return `
+                    <button 
+                        type="button"
+                        onclick="filterByCategory(${cat.id}, true)" 
+                        class="category-card ${isActive ? 'active' : ''} shrink-0 flex flex-col items-center group cursor-pointer focus:outline-none">
+                        <div class="category-ring w-16 h-16 sm:w-20 sm:h-20 shadow-royal">
+                            <div class="w-full h-full rounded-full overflow-hidden bg-cream">
+                                <img 
+                                    src="${cat.image}" 
+                                    alt="${cat.name}" 
+                                    onerror="this.src='https://placehold.co/300x300/2C1810/D4AF37?text=Sweets'"
+                                    class="w-full h-full object-cover rounded-full group-hover:scale-110 transition-transform duration-500"
+                                >
+                            </div>
+                        </div>
+                        <span class="mt-2 text-xs sm:text-sm font-extrabold whitespace-nowrap ${isActive ? 'text-gold-dark' : 'text-choco'} group-hover:text-gold-dark transition-colors">
+                            ${cat.name}
+                        </span>
+                        <span class="h-1 w-6 rounded-full mt-1 transition-all ${isActive ? 'bg-gold opacity-100' : 'opacity-0'}"></span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function filterByCategory(categoryId, shouldScroll = false) {
+            selectedCategoryId = Number(categoryId);
+            renderCategories();
+            renderProducts();
+
+            if (shouldScroll) {
+                scrollToProducts();
+            }
+        }
+
+        function handleSearch(value) {
+            searchQuery = value.trim().toLowerCase();
+            renderProducts();
+        }
+
+        function resetFilters() {
+            selectedCategoryId = 0;
+            searchQuery = '';
+            document.getElementById('search-input').value = '';
+            renderCategories();
+            renderProducts();
+        }
+
+        /**
+         * ============================================================================
+         * 3. عرض كروت المنتجات (الربط بـ categoryId واستخراج اسم الفئة تلقائياً)
+         * ============================================================================
+         */
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-search');
+            const label = document.getElementById('active-category-label');
+
+            const filtered = productsData.filter(product => {
+                const categoryObj = getCategoryById(product.categoryId);
+                const categoryName = categoryObj ? categoryObj.name.toLowerCase() : '';
+                const matchesCat = selectedCategoryId === 0 || product.categoryId === selectedCategoryId;
+                const matchesSearch = product.name.toLowerCase().includes(searchQuery) || categoryName.includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            const activeCategoryObj = getCategoryById(selectedCategoryId);
+            const activeCategoryName = activeCategoryObj ? activeCategoryObj.name : 'جميع الأصناف';
+            label.textContent = `عرض: ${activeCategoryName} (${filtered.length} صنف)`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(product => {
+                const categoryObj = getCategoryById(product.categoryId);
+                const categoryName = categoryObj ? categoryObj.name : '';
+                const currentWeightId = selectedWeights[product.id] || '1';
+                const currentWeightObj = weightOptions.find(w => w.id === currentWeightId) || weightOptions[3];
+                const finalPrice = getCalculatedPrice(product.price, currentWeightId);
+
+                return `
+                <article class="bg-white rounded-3xl overflow-hidden shadow-royal hover:shadow-xl border border-gold/20 flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1.5">
+                    
+                    <!-- صورة المنتج -->
+                    <div class="relative h-56 sm:h-60 overflow-hidden bg-cream">
+                        <img 
+                            id="product-img-${product.id}"
+                            src="${product.image}" 
+                            alt="${product.name}"
+                            onerror="this.src='https://placehold.co/600x400/2C1810/D4AF37?text=Kingdom+of+Sweets'"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        >
+                        <!-- شارة الفئة (مرتبطة بـ categoryId) -->
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-choco/80 backdrop-blur-md text-ivory text-xs font-bold border border-gold/30">
+                            ${categoryName}
+                        </span>
+                        ${product.badge ? `
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gold text-choco text-xs font-extrabold shadow">
+                                ${product.badge}
+                            </span>
+                        ` : ''}
+                    </div>
+
+                    <!-- تفاصيل المنتج: الاسم + أزرار الأوزان + السعر + زر الإضافة للسلة -->
+                    <div class="p-5 flex flex-col items-center text-center flex-1 justify-between">
+                        <div class="w-full">
+                            <!-- اسم المنتج -->
+                            <h3 class="text-lg sm:text-xl font-extrabold text-choco group-hover:text-gold-dark transition-colors line-clamp-2">
+                                ${product.name}
+                            </h3>
+
+                            <!-- أزرار اختيار الوزن (ربع، نص، كيلو إلا ربع، كيلو) -->
+                            <div class="mt-3 grid grid-cols-2 gap-1.5 bg-cream/80 p-1.5 rounded-2xl border border-gold/25">
+                                ${weightOptions.map(w => {
+                                    const active = w.id === currentWeightId;
+                                    return `
+                                        <button 
+                                            type="button"
+                                            onclick="selectProductWeight(${product.id}, '${w.id}')"
+                                            class="py-1.5 px-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
+                                                active 
+                                                ? 'bg-choco text-gold shadow-sm border border-gold/50' 
+                                                : 'bg-white/80 text-choco/80 hover:bg-gold/20 hover:text-choco'
+                                            }">
+                                            ${w.label}
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                            
+                            <!-- السعر المحسوب حسب الوزن المختار -->
+                            <div class="mt-3 mb-4 inline-flex items-baseline justify-center gap-1.5 px-4 py-1 rounded-full bg-cream border border-gold/25">
+                                <span class="text-xl sm:text-2xl font-black text-gold-dark">${finalPrice}</span>
+                                <span class="text-xs font-bold text-choco/80">ج.م / ${currentWeightObj.label}</span>
+                            </div>
+                        </div>
+
+                        <!-- زر إضافة إلى السلة -->
+                        <button 
+                            onclick="addToCart(${product.id}, event)"
+                            class="w-full py-3 px-5 rounded-2xl bg-choco hover:bg-gold text-ivory hover:text-choco font-bold text-sm sm:text-base shadow-md transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer active:scale-95">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                            <span>إضافة إلى السلة</span>
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        /**
+         * ============================================================================
+         * 4. إدارة سلة المشتريات (إضافة بالوزن المختار + حركة طيران + تعديل الكمية)
+         * ============================================================================
+         */
+        function addToCart(productId, event) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+
+            const weightId = selectedWeights[productId] || '1';
+            const weightObj = weightOptions.find(w => w.id === weightId) || weightOptions[3];
+            const calculatedPrice = getCalculatedPrice(product.price, weightId);
+            const cartItemKey = `${product.id}_${weightId}`;
+
+            animateFlyToCart(productId);
+
+            const existingItem = cart.find(item => item.cartKey === cartItemKey);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    cartKey: cartItemKey,
+                    id: product.id,
+                    name: product.name,
+                    weightLabel: weightObj.label,
+                    price: calculatedPrice,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`تمت إضافة "${product.name} (${weightObj.label})" إلى السلة`);
+        }
+
+        function animateFlyToCart(productId) {
+            const sourceImg = document.getElementById(`product-img-${productId}`);
+            const targetCart = document.getElementById('header-cart-btn');
+            if (!sourceImg || !targetCart) return;
+
+            const imgRect = sourceImg.getBoundingClientRect();
+            const cartRect = targetCart.getBoundingClientRect();
+
+            const flyingImg = document.createElement('img');
+            flyingImg.src = sourceImg.src;
+            flyingImg.className = 'fly-img';
+            flyingImg.style.width = '75px';
+            flyingImg.style.height = '75px';
+            flyingImg.style.objectFit = 'cover';
+            flyingImg.style.top = `${imgRect.top + imgRect.height / 2 - 37}px`;
+            flyingImg.style.left = `${imgRect.left + imgRect.width / 2 - 37}px`;
+            flyingImg.style.opacity = '1';
+
+            document.body.appendChild(flyingImg);
+
+            requestAnimationFrame(() => {
+                flyingImg.style.top = `${cartRect.top + cartRect.height / 2 - 15}px`;
+                flyingImg.style.left = `${cartRect.left + cartRect.width / 2 - 15}px`;
+                flyingImg.style.width = '24px';
+                flyingImg.style.height = '24px';
+                flyingImg.style.opacity = '0.2';
+            });
+
+            setTimeout(() => {
+                flyingImg.remove();
+                targetCart.classList.remove('cart-bounce');
+                void targetCart.offsetWidth;
+                targetCart.classList.add('cart-bounce');
+            }, 750);
+        }
+
+        function changeQuantity(cartKey, delta) {
+            const itemIndex = cart.findIndex(item => item.cartKey === cartKey);
+            if (itemIndex === -1) return;
+
+            cart[itemIndex].quantity += delta;
+            if (cart[itemIndex].quantity <= 0) {
+                cart.splice(itemIndex, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(cartKey) {
+            cart = cart.filter(item => item.cartKey !== cartKey);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+            const totalEl = document.getElementById('cart-total-price');
+            const subtitle = document.getElementById('cart-subtitle');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            badge.textContent = totalItems;
+            subtitle.textContent = totalItems > 0 ? `لديك ${totalItems} عبوات في السلة` : 'سلتك فارغة حالياً';
+
+            if (cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="w-24 h-24 rounded-full bg-cream border-2 border-dashed border-gold/50 flex items-center justify-center text-gold-dark mb-4">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-bold text-lg text-choco">سلة المشتريات فارغة</h4>
+                        <p class="text-sm text-choco/65 mt-1 max-w-xs">اختر حلوياتك المفضلة والوزن المناسب وأضفها إلى السلة لطلبها فوراً عبر واتساب.</p>
+                        <button onclick="toggleCart(false)" class="mt-6 px-6 py-2.5 rounded-xl bg-choco text-gold font-bold text-sm hover:bg-choco-light transition-colors cursor-pointer">
+                            تصفح الحلويات الآن
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            totalEl.textContent = `${totalPrice} ج.م`;
+
+            container.innerHTML = cart.map(item => `
+                <div class="bg-white p-3.5 rounded-2xl border border-gold/25 shadow-xs flex items-center gap-3.5 transition-all">
+                    <!-- صورة المنتج داخل السلة -->
+                    <img 
+                        src="${item.image}" 
+                        alt="${item.name}" 
+                        onerror="this.src='https://placehold.co/150x150/2C1810/D4AF37?text=Sweet'"
+                        class="w-20 h-20 rounded-xl object-cover shrink-0 border border-gold/30"
+                    >
+                    
+                    <!-- اسم المنتج والوزن وسعره وأزرار الكمية -->
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-extrabold text-sm sm:text-base text-choco truncate">${item.name}</h4>
+                        <span class="inline-block mt-0.5 px-2.5 py-0.5 rounded-full bg-cream border border-gold/30 text-[11px] font-extrabold text-choco">
+                            الوزن: ${item.weightLabel}
+                        </span>
+                        <p class="text-xs sm:text-sm font-bold text-gold-dark mt-1">
+                            ${item.price} ج.م × ${item.quantity} = <span class="font-black">${item.price * item.quantity} ج.م</span>
+                        </p>
+                        
+                        <div class="flex items-center justify-between mt-2.5">
+                            <!-- أزرار + و - -->
+                            <div class="inline-flex items-center bg-cream rounded-xl border border-gold/30 p-0.5">
+                                <button onclick="changeQuantity('${item.cartKey}', 1)" class="w-7 h-7 rounded-lg bg-white hover:bg-gold text-choco font-black flex items-center justify-center shadow-xs transition-colors cursor-pointer">+</button>
+                                <span class="px-3 font-extrabold text-sm text-choco">${item.quantity}</span>
+                                <button onclick="changeQuantity('${item.cartKey}', -1)" class="w-7 h-7 rounded-lg bg-white hover:bg-gold text-choco font-black flex items-center justify-center shadow-xs transition-colors cursor-pointer">-</button>
+                            </div>
+
+                            <!-- زر حذف الصنف -->
+                            <button onclick="removeFromCart('${item.cartKey}')" aria-label="حذف" class="text-red-500 hover:text-red-700 p-1.5 rounded-lg hover:bg-red-50 transition-colors cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+
+            if (open) {
+                overlay.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    overlay.classList.remove('opacity-0');
+                    drawer.classList.remove('-translate-x-full');
+                });
+            } else {
+                overlay.classList.add('opacity-0');
+                drawer.classList.add('-translate-x-full');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 5. إرسال الأوردر بالكامل إلى واتساب (الاسم + الوزن + الكمية + السعر + الإجمالي)
+         * ============================================================================
+         */
+        function sendOrderToWhatsApp() {
+            if (cart.length === 0) {
+                showToast('السلة فارغة! أضف بعض الحلويات أولاً.');
+                return;
+            }
+
+            const customerName = document.getElementById('customer-name').value.trim();
+            const customerAddress = document.getElementById('customer-address').value.trim();
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            let message = `👑 *طلب جديد من موقع مملكة الحلويات* 👑\n`;
+            message += `────────────────────\n`;
+            message += `📋 *تفاصيل المنتجات المطلوبة:*\n\n`;
+
+            cart.forEach((item, index) => {
+                message += `${index + 1}. *${item.name}* (${item.weightLabel})\n`;
+                message += `   • العدد: ${item.quantity}\n`;
+                message += `   • السعر: ${item.price} ج.م (الإجمالي: ${item.price * item.quantity} ج.م)\n\n`;
+            });
+
+            message += `────────────────────\n`;
+            message += `💰 *الإجمالي الكلي للأوردر: ${totalPrice} ج.م*\n`;
+            message += `────────────────────\n`;
+
+            if (customerName) {
+                message += `👤 *اسم العميل:* ${customerName}\n`;
+            }
+            if (customerAddress) {
+                message += `📍 *عنوان التوصيل:* ${customerAddress}\n`;
+            }
+
+            message += `\nشكراً لاختياركم مملكة الحلويات ✨`;
+
+            const encodedMessage = encodeURIComponent(message);
+           const whatsappUrl = `https://wa.me/201221183490?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+
+        /**
+         * ============================================================================
+         * 6. أدوات مساعدة (قائمة الموبايل + الإشعارات المنبثقة)
+         * ============================================================================
+         */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function showToast(text) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-choco text-ivory px-4 py-3 rounded-2xl shadow-xl border border-gold/50 flex items-center gap-2.5 text-sm font-bold transform translate-y-2 opacity-0 transition-all duration-300';
+            toast.innerHTML = `
+                <span class="w-6 h-6 rounded-full bg-gold text-choco flex items-center justify-center shrink-0">✓</span>
+                <span>${text}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // تشغيل التهيئة عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCategories();
+            renderProducts();
+            updateCartUI();
+            resetSlideTimer();
+        });
+    </script>
+</body>
+</html>
